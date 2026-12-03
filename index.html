@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz do Pedro | Edição Especial</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, #402078 0%, transparent 45%),
+        linear-gradient(135deg, #090714, #17102c, #090714);
+    font-family: Arial, sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    width: 100%;
+    max-width: 760px;
+    background: rgba(25, 19, 47, 0.96);
+    border: 1px solid #8b5cf6;
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 0 50px #792cff35;
+    text-align: center;
+}
+
+.topo {
+    margin-bottom: 30px;
+}
+
+.logo {
+    display: inline-block;
+    background: #7c3aed;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(32px, 7vw, 54px);
+    font-weight: 900;
+    color: #d4baff;
+    text-shadow: 0 0 25px #8b5cf6;
+}
+
+.subtitulo {
+    color: #b9abcF;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.linha {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #975cff, transparent);
+    margin: 25px 0;
+}
+
+.progresso-texto {
+    display: flex;
+    justify-content: space-between;
+    color: #cbb5ff;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.barra {
+    width: 100%;
+    height: 9px;
+    background: #30254b;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.barra-interna {
+    height: 100%;
+    width: 10%;
+    background: linear-gradient(90deg, #7435dc, #c49aff);
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+.pergunta {
+    font-size: clamp(21px, 4vw, 27px);
+    font-weight: bold;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+.opcao {
+    width: 100%;
+    display: block;
+    padding: 19px;
+    margin: 14px 0;
+    border: 1px solid #7045b9;
+    border-radius: 14px;
+    background: #292044;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.opcao:hover {
+    background: #51318a;
+    border-color: #c3a0ff;
+    transform: translateY(-3px);
+}
+
+.letra {
+    display: inline-block;
+    background: #8145df;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-right: 12px;
+}
+
+.escondido {
+    display: none;
+}
+
+.resultado-titulo {
+    font-size: 32px;
+    color: #d5baff;
+    margin-bottom: 20px;
+}
+
+.resultado-texto {
+    font-size: 20px;
+    line-height: 1.7;
+    color: #eee6ff;
+    margin-bottom: 25px;
+}
+
+.botao-reiniciar {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #7435dc, #a46af4);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.botao-reiniciar:hover {
+    transform: scale(1.02);
+    filter: brightness(1.15);
+}
+
+.creditos {
+    margin-top: 35px;
+    padding: 23px 15px;
+    background: linear-gradient(135deg, #251643, #34205b);
+    border: 1px solid #8954d9;
+    border-radius: 16px;
+}
+
+.creditos-label {
+    color: #bca2ec;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.criador {
+    color: #ffffff;
+    font-size: clamp(17px, 4vw, 22px);
+    font-weight: 900;
+    margin: 8px 0;
+    text-shadow: 0 0 12px #a56aff80;
+}
+
+.criador span {
+    color: #c9a6ff;
+}
+
+.creditos-ajuda {
+    margin-top: 13px;
+    color: #d2c2f2;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.creditos-ajuda strong {
+    color: white;
+}
+
+.rodape {
+    margin-top: 20px;
+    color: #807596;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+@media(max-width: 500px) {
+    .container {
+        padding: 22px;
+    }
+
+    .opcao {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topo">
+        <div class="logo">EDIÇÃO ESPECIAL</div>
+        <h1>QUIZ DO PEDRO</h1>
+        <p class="subtitulo">
+            O desafio definitivo para quem conhece essa lenda!
+        </p>
+    </div>
+
+    <div class="linha"></div>
+
+    <div id="jogo">
+
+        <div class="progresso-texto">
+            <span id="numero">PERGUNTA 1 DE 10</span>
+            <span id="pontuacao">0 PONTOS</span>
+        </div>
+
+        <div class="barra">
+            <div class="barra-interna" id="barra"></div>
+        </div>
+
+        <div class="pergunta" id="pergunta"></div>
+
+        <button class="opcao" id="opcaoA" onclick="responder(0)">
+            <span class="letra">A</span>
+        </button>
+
+        <button class="opcao" id="opcaoB" onclick="responder(1)">
+            <span class="letra">B</span>
+        </button>
+
+    </div>
+
+    <div id="final" class="escondido">
+        <h2 class="resultado-titulo">RESULTADO FINAL</h2>
+        <p class="resultado-texto" id="resultado"></p>
+        <button class="botao-reiniciar" onclick="reiniciar()">
+            JOGAR NOVAMENTE
+        </button>
+    </div>
+
+    <div class="creditos">
+        <p class="creditos-label">DESENVOLVIMENTO DO PROJETO</p>
+
+        <p class="criador">
+            <span>MATHEUS FELIPE</span>
+        </p>
+
+        <div class="linha"></div>
+
+        <p class="creditos-ajuda">
+            COM AJUDA DE
+        </p>
+
+        <p class="criador">
+            <span>JORGE BIEL</span>
+        </p>
+
+        <p class="criador">
+            <span>JOÃO VICTOR</span>
+        </p>
+    </div>
+
+    <p class="rodape">
+        PROJETO DE FÃS • QUIZ DO PEDRO
+    </p>
+
+</div>
+
+<script>
+
+const perguntas = [
+    {
+        pergunta: "1. Qual é o verdadeiro apelido do Pedro?",
+        opcoes: ["Tampa Tudo", "Rei do Lanche"],
+        correta: 0
+    },
+    {
+        pergunta: "2. Quando Pedro entra no Roblox...",
+        opcoes: ["O servidor trava", "O jogo pede demissão"],
+        correta: 1
+    },
+    {
+        pergunta: "3. Pedro come um lanche e...",
+        opcoes: ["Divide com todo mundo", "O lanche desaparece misteriosamente"],
+        correta: 1
+    },
+    {
+        pergunta: "4. Pedro na partida é...",
+        opcoes: ["Craque mundial", "Tampa até o próprio gol"],
+        correta: 1
+    },
+    {
+        pergunta: "5. Qual é o superpoder do Pedro?",
+        opcoes: ["Fazer confusão", "Perder no próprio jogo"],
+        correta: 0
+    },
+    {
+        pergunta: "6. Quando Pedro fala que vai ganhar...",
+        opcoes: ["Todo mundo fica preocupado", "O adversário já comemora"],
+        correta: 1
+    },
+    {
+        pergunta: "7. Pedro é tão famoso que...",
+        opcoes: ["Até o Roblox conhece", "O Google procura ele"],
+        correta: 0
+    },
+    {
+        pergunta: "8. Se Pedro fosse um personagem...",
+        opcoes: ["Chefão final", "Personagem preso na parede"],
+        correta: 1
+    },
+    {
+        pergunta: "9. Quando Pedro perde...",
+        opcoes: ["Aceita a derrota", "A culpa é da internet"],
+        correta: 1
+    },
+    {
+        pergunta: "10. Quem é Pedro?",
+        opcoes: ["Uma lenda incompreendida", "O maior meme da turma"],
+        correta: 1
+    }
+];
+
+let atual = 0;
+let pontos = 0;
+
+function mostrarPergunta() {
+
+    document.getElementById("numero").textContent =
+        "PERGUNTA " + (atual + 1) + " DE " + perguntas.length;
+
+    document.getElementById("pontuacao").textContent =
+        pontos + " PONTOS";
+
+    document.getElementById("barra").style.width =
+        ((atual + 1) / perguntas.length * 100) + "%";
+
+    document.getElementById("pergunta").textContent =
+        perguntas[atual].pergunta;
+
+    document.getElementById("opcaoA").innerHTML =
+        '<span class="letra">A</span>' + perguntas[atual].opcoes[0];
+
+    document.getElementById("opcaoB").innerHTML =
+        '<span class="letra">B</span>' + perguntas[atual].opcoes[1];
+}
+
+function responder(escolha) {
+
+    if (escolha === perguntas[atual].correta) {
+        pontos++;
+    }
+
+    atual++;
+
+    if (atual < perguntas.length) {
+        mostrarPergunta();
+    } else {
+        mostrarResultado();
+    }
+}
+
+function mostrarResultado() {
+
+    document.getElementById("jogo").classList.add("escondido");
+    document.getElementById("final").classList.remove("escondido");
+
+    let mensagem;
+
+    if (pontos === 10) {
+        mensagem = "VOCÊ É O MAIOR ESPECIALISTA EM PEDRO!";
+    } else if (pontos >= 7) {
+        mensagem = "VOCÊ CONHECE ESSA LENDA!";
+    } else if (pontos >= 4) {
+        mensagem = "VOCÊ É QUASE DA FAMÍLIA!";
+    } else {
+        mensagem = "VOCÊ PRECISA CONHECER MELHOR O PEDRO!";
+    }
+
+    document.getElementById("resultado").innerHTML =
+        mensagem + "<br><br>Você acertou <strong>" +
+        pontos + " de 10</strong> perguntas!";
+}
+
+function reiniciar() {
+
+    atual = 0;
+    pontos = 0;
+
+    document.getElementById("final").classList.add("escondido");
+    document.getElementById("jogo").classList.remove("escondido");
+
+    mostrarPergunta();
+}
+
+mostrarPergunta();
+
+</script>
+
+</body>
+</html>
